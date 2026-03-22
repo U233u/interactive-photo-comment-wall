@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #0846ed;
+  --color-primary-container: #859aff;
+  --color-on-primary: #f2f1ff;
+  --color-secondary: #9f3164;
+  --color-secondary-container: #ffc1d5;
+  --color-on-secondary: #ffeff2;
+  --color-tertiary: #006859;
+  --color-tertiary-container: #26fedc;
+  --color-on-tertiary: #c2ffef;
+  --color-background: #f9f5ff;
+  --color-surface: #f9f5ff;
+  --color-on-surface: #2b2a51;
+  --color-surface-container: #e9e5ff;
+  --color-surface-container-low: #f2efff;
+  --color-outline: #74739e;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl;
+  }
+  
+  .masonry-grid {
+    column-count: 1;
+    column-gap: 1.5rem;
+  }
+  
+  @media (min-width: 640px) {
+    .masonry-grid {
+      column-count: 2;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .masonry-grid {
+      column-count: 3;
+    }
+  }
+  
+  @media (min-width: 1280px) {
+    .masonry-grid {
+      column-count: 4;
+    }
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1.5rem;
+  }
+
+  .bullet-comment-animation {
+    white-space: nowrap;
+    animation: slide-left linear infinite;
+  }
+
+  @keyframes slide-left {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100%); }
+  }
+}
